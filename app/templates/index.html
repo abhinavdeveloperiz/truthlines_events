@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Truthlines Event — Event Management & Catering</title>
+
+    <!-- Tailwind CDN (runtime) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS (Animate on Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            DEFAULT: "#FFD700",   // Classic Gold
+                            light: "#FFEB99",     // Soft Light Gold
+                            dark: "#C5A028",      // Deep Dark Gold
+                            royal: "#D4AF37",     // Royal Gold
+                            metallic: "#E6C200",  // Metallic Gold
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+
+
+    <style>
+        body,
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+
+        }
+
+        /* Custom theme accents (black & white premium) */
+        :root {
+            --accent: #ffffff;
+            --accent-2: rgba(255, 255, 255, 0.06);
+            --muted: rgba(255, 255, 255, 0.7);
+            --glass: rgba(255, 255, 255, 0.04);
+        }
+
+        /* Parallax / fixed background for hero and stripes */
+        .hero-bg {
+            background-image: url('https://www.brides.com/thmb/1OjbNTwda7Gg-ZKfm09RwqaY5dk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/black-gold-wedding-fb-twitter-Jessa-Schifilliti-68a898b9eaad46d3ba5f05623cc5c13f.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            /* parallax-like */
+        }
+
+        .stripe-bg {
+            background-image: url('https://cdn0.weddingwire.in/vendor/2199/3_2/960/jpg/special-designs_v7.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Frosted card look */
+        .frost {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(6px);
+        }
+
+        /* subtle horizontal stripe at bottom */
+        .service-bar {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        /* navbar shrink shadow */
+        .scrolled {
+            background: rgba(2, 6, 23, 0.8) !important;
+            backdrop-filter: blur(6px);
+        }
+
+        /* anchor smooth scroll offset for fixed header */
+        :target:before {
+            content: "";
+            display: block;
+            height: 86px;
+            margin-top: -86px;
+            visibility: hidden;
+        }
+
+        /* Gallery image hover */
+        .gallery-item {
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Mobile nav (simple) */
+        .nav-toggle:checked+.nav-menu {
+            display: block;
+        }
+    </style>
+
+</head>
+
+<body class="bg-black text-gold-dark antialiased leading-relaxed">
+
+    <!-- NAVBAR -->
+    <header id="top" class="fixed w-full z-50">
+        <nav id="navbar"
+            class="transition-all duration-300 px-4 sm:px-8 py-5 backdrop-blur-lg bg-black/30 border-b border-white/10">
+
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+                <!-- Logo -->
+                <a href="#top" class="flex items-center gap-3">
+                   
+                    <div>
+                        <h1 class="font-extrabold tracking-wider text-lg">TRUTHLINES EVENT</h1>
+                        <p class="text-xs text-gray-300 -mt-1">Event Management & Catering</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <ul class="hidden md:flex items-center gap-6 text-sm">
+                    <li><a class="hover:text-gold transition" href="#home">Home</a></li>
+                    <li><a class="hover:text-gold transition" href="#about">About</a></li>
+                    <li><a class="hover:text-gold transition" href="#services">Services</a></li>
+                    <li><a class="hover:text-gold transition" href="#gallery">Gallery</a></li>
+                    <li><a class="hover:text-gold transition" href="#contact">Contact</a></li>
+
+                    <li>
+                        <a class="px-4 py-2 rounded border border-gold/50 text-xs text-gold hover:bg-gold hover:text-black transition"
+                            href="tel:8138958498">
+                            <i class="fas fa-phone me-1"></i> Call
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuBtn" class="md:hidden text-xl p-2 border border-white/20 rounded">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu"
+                class="absolute w-full left-0 top-full bg-black/95 shadow-lg flex flex-col gap-2 py-4 px-6 text-sm transform -translate-y-5 opacity-0 pointer-events-none transition-all duration-300">
+
+                <a class="py-2 border-b border-white/10 hover:text-gold" href="#home">Home</a>
+                <a class="py-2 border-b border-white/10 hover:text-gold" href="#about">About</a>
+                <a class="py-2 border-b border-white/10 hover:text-gold" href="#services">Services</a>
+                <a class="py-2 border-b border-white/10 hover:text-gold" href="#gallery">Gallery</a>
+                <a class="py-2 hover:text-gold" href="#contact">Contact</a>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- HERO -->
+    <section id="home" class="hero-bg min-h-screen ">
+
+        <div class="w-full bg-black/50 min-h-screen flex items-center">
+            <div class="max-w-6xl mx-auto px-6 py-28 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Left: contact card -->
+                <div class="p-6 frost rounded-2xl border-white/5 shadow-xl" data-aos="fade-right">
+                    <div class="flex items-center gap-4">
+                        <div class="w-20 h-20 rounded-lg bg-white/6 flex items-center justify-center text-3xl">
+                            <!-- Ideally put a QR or logo image here -->
+                            <img src="https://images.unsplash.com/photo-1653821355736-0c2598d0a63e?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZXZlbnQlMjBwbGFubmluZ3xlbnwwfHwwfHx8MA%3D%3D"
+                                alt="QR or logo" class="w-16 h-16 object-cover rounded" />
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold tracking-wider">TRUTHLINES EVENT</h2>
+                            <p class="text-sm text-gray-300 mt-1">Event Management & Catering Service</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 space-y-3">
+                        <div class="flex items-center gap-3 text-sm">
+                            <i class="fas fa-map-marker-alt w-8 text-xl"></i>
+                            <div>
+                                <div class="text-xs text-gray-400">Location</div>
+                                <div class="font-medium">Paravur, Kolam</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 text-sm">
+                            <i class="fas fa-phone w-8 text-xl"></i>
+                            <div>
+                                <div class="text-xs text-gray-400">Phone</div>
+                                <div class="font-medium">8138958498, 8921685745</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 text-sm">
+                            <i class="fas fa-envelope w-8 text-xl"></i>
+                            <div>
+                                <div class="text-xs text-gray-400">Email</div>
+                                <div class="font-medium">truthlinesevents@gmail.com</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <a href="#contact"
+                                class="inline-flex items-center gap-3 px-4 py-2 rounded border border-white/6 hover:bg-white/6">
+                                <i class="fas fa-calendar-check"></i> Book an Event
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: tagline + services list -->
+                <div class="text-right md:text-left flex flex-col justify-center" data-aos="fade-left">
+                    <h3 class="text-4xl md:text-5xl font-extrabold tracking-widest">TRUTHLINES EVENT</h3>
+                    <p class="text-gray-300 mt-4 max-w-xl text-justify">
+                        Premium event planning, catering and entertainment — weddings, birthdays, school & college
+                        events, venue catering, flowers & decorations, private parties and more.
+                    </p>
+
+                    <div class="mt-8 grid sm:grid-cols-2 gap-4">
+                        <!-- service badges -->
+                        <div class="p-4 rounded-xl frost border-white/6">
+                            <h4 class="font-semibold">Core Services</h4>
+                            <ul class="mt-3 text-sm text-gray-300 space-y-2">
+                                <li><i class="fas fa-check-circle text-xs me-2"></i>Wedding Planning</li>
+                                <li><i class="fas fa-check-circle text-xs me-2"></i>Birthday Parties</li>
+                                <li><i class="fas fa-check-circle text-xs me-2"></i>Venue & Catering</li>
+                                <li><i class="fas fa-check-circle text-xs me-2"></i>Flowers & Decorations</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl frost border-white/6">
+                            <h4 class="font-semibold">More Services</h4>
+                            <ul class="mt-3 text-sm text-gray-300 space-y-2">
+                                <li><i class="fas fa-check-circle text-xs me-2"></i>Private Parties</li>
+                                <li><i class="fas fa-check-circle text-xs me-2"></i>School & College Events</li>
+                                <li><i class="fas fa-check-circle text-xs me-2"></i>DJ & Entertainment</li>
+                                <li><i class="fas fa-check-circle text-xs me-2"></i>Custom Menus</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-20 md:py-28 bg-black">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div data-aos="fade-up">
+                    <h2 class="text-3xl font-bold">About Truthlines</h2>
+                    <p class="text-gray-300 mt-4">
+                        We are a full-service event management and catering company dedicated to crafting memorable
+                        experiences. From intimate gatherings to grand weddings, we handle planning, decoration, food
+                        and entertainment — so you enjoy the moment.
+                    </p>
+
+                    <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-3"><i class="fas fa-bolt mt-1"></i> Reliable Team</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-utensils mt-1"></i> Custom Catering</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-seedling mt-1"></i> Fresh Decorations</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-headset mt-1"></i> 24/7 Support</li>
+                    </ul>
+                </div>
+
+                <div data-aos="fade-left" class="rounded-2xl overflow-hidden shadow-xl">
+                    <div class="relative h-64 md:h-80 stripe-bg"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- SERVICES / STRIPE -->
+    <section id="services" class="py-14  border-t border-b border-white/10 relative bg-fixed bg-center bg-cover"
+        style="background-image: url('https://media.istockphoto.com/id/479977238/photo/table-setting-for-an-event-party-or-wedding-reception.jpg?s=612x612&w=0&k=20&c=yIKLzW7wMydqmuItTTtUGS5cYTmrRGy0rXk81AltdTA=');">
+
+        <!-- Gold Overlay -->
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+
+        <div class="relative max-w-6xl mx-auto px-6">
+
+            <div class="text-center mb-10" data-aos="zoom-in">
+                <h3 class="font-bold text-3xl tracking-wide">Services We Offer</h3>
+                <p class="text-white/80 mt-2">Complete event solutions — planning to execution.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+
+                <!-- Service Card -->
+                <div class="p-6 bg-white/10 backdrop-blur-lg rounded-xl text-center shadow-xl border border-white/20"
+                    data-aos="fade-up" data-aos-delay="50">
+                    <i class="fas fa-ring text-4xl mb-3"></i>
+                    <h4 class="font-semibold text-lg">Wedding Planning</h4>
+                    <p class="text-white/80 text-sm mt-2">End-to-end wedding planning, venues & décor.</p>
+                </div>
+
+                <div class="p-6 bg-white/10 backdrop-blur-lg rounded-xl text-center shadow-xl border border-white/20"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-birthday-cake text-4xl mb-3"></i>
+                    <h4 class="font-semibold text-lg">Birthday Parties</h4>
+                    <p class="text-white/80 text-sm mt-2">Theme parties, cakes & entertainment.</p>
+                </div>
+
+                <div class="p-6 bg-white/10 backdrop-blur-lg rounded-xl text-center shadow-xl border border-white/20"
+                    data-aos="fade-up" data-aos-delay="150">
+                    <i class="fas fa-concierge-bell text-4xl mb-3"></i>
+                    <h4 class="font-semibold text-lg">Venue & Catering</h4>
+                    <p class="text-white/80 text-sm mt-2">Custom menus, live counters & service staff.</p>
+                </div>
+
+                <div class="p-6 bg-white/10 backdrop-blur-lg rounded-xl text-center shadow-xl border border-white/20"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-tree text-4xl mb-3"></i>
+                    <h4 class="font-semibold text-lg">Flowers & Decorations</h4>
+                    <p class="text-white/80 text-sm mt-2">Florals, stage setups & ambient lighting.</p>
+                </div>
+
+                <div class="p-6 bg-white/10 backdrop-blur-lg rounded-xl text-center shadow-xl border border-white/20"
+                    data-aos="fade-up" data-aos-delay="250">
+                    <i class="fas fa-user-friends text-4xl mb-3"></i>
+                    <h4 class="font-semibold text-lg">Private Parties</h4>
+                    <p class="text-white/80 text-sm mt-2">House parties, family events, anniversaries.</p>
+                </div>
+
+                <div class="p-6 bg-white/10 backdrop-blur-lg rounded-xl text-center shadow-xl border border-white/20"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-school text-4xl mb-3"></i>
+                    <h4 class="font-semibold text-lg">School & College Events</h4>
+                    <p class="text-white/80 text-sm mt-2">Fests, seminars & cultural shows.</p>
+                </div>
+
+                <div class="p-6 bg-white/10 backdrop-blur-lg rounded-xl text-center shadow-xl border border-white/20"
+                    data-aos="fade-up" data-aos-delay="350">
+                    <i class="fas fa-music text-4xl mb-3"></i>
+                    <h4 class="font-semibold text-lg">DJ & Entertainment</h4>
+                    <p class="text-white/80 text-sm mt-2">DJ, MC, sound & lighting packages.</p>
+                </div>
+
+                <div class="p-6 bg-white/10 backdrop-blur-lg rounded-xl text-center shadow-xl border border-white/20"
+                    data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-scroll text-4xl mb-3"></i>
+                    <h4 class="font-semibold text-lg">Custom Packages</h4>
+                    <p class="text-white/80 text-sm mt-2">Made to fit your budget & taste.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <section id="whyus" class="py-16 bg-black/95 border-t border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+        <h3 class="text-center text-3xl font-bold mb-12 text-gold" data-aos="fade-up">
+            Why Choose Truthlines Event?
+        </h3>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <div class="p-6 frost rounded-xl border border-white/10" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-crown text-gold text-4xl mb-4"></i>
+                <h4 class="font-semibold text-xl mb-2">Premium Quality</h4>
+                <p class="text-gray-300 text-sm">We deliver luxury-level execution from décor to hospitality.</p>
+            </div>
+
+            <div class="p-6 frost rounded-xl border border-white/10" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-users text-gold text-4xl mb-4"></i>
+                <h4 class="font-semibold text-xl mb-2">Experienced Team</h4>
+                <p class="text-gray-300 text-sm">A professional crew with 10+ years of experience in event management.</p>
+            </div>
+
+            <div class="p-6 frost rounded-xl border border-white/10" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-handshake text-gold text-4xl mb-4"></i>
+                <h4 class="font-semibold text-xl mb-2">Custom Packages</h4>
+                <p class="text-gray-300 text-sm">All services tailored to fit your theme, budget, and expectations.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+<section id="team" class=" bg-fixed bg-cover bg-center" 
+style="background-image: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d');">
+    <div class="w-full bg-black/70 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <h3 class="text-center text-3xl font-bold text-gold mb-10" data-aos="fade-up">
+                Meet Our Team
+            </h3>
+
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+
+                <div class="frost p-6 rounded-xl border border-white/20" data-aos="zoom-in">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-4 object-cover"
+                         src="https://randomuser.me/api/portraits/men/32.jpg" />
+                    <h4 class="text-center font-semibold">Arun Kumar</h4>
+                    <p class="text-center text-gold text-sm">Founder & Event Director</p>
+                </div>
+
+                <div class="frost p-6 rounded-xl border border-white/20" data-aos="zoom-in" data-aos-delay="150">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-4 object-cover"
+                         src="https://randomuser.me/api/portraits/women/45.jpg" />
+                    <h4 class="text-center font-semibold">Neha Raj</h4>
+                    <p class="text-center text-gold text-sm">Decoration Specialist</p>
+                </div>
+
+                <div class="frost p-6 rounded-xl border border-white/20" data-aos="zoom-in" data-aos-delay="300">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-4 object-cover"
+                         src="https://randomuser.me/api/portraits/men/57.jpg" />
+                    <h4 class="text-center font-semibold">Joel Mathew</h4>
+                    <p class="text-center text-gold text-sm">Catering & Hospitality Lead</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+    <!-- GALLERY -->
+    <section id="gallery" class="py-16 bg-black">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-8" data-aos="fade-up">
+                <h3 class="text-2xl font-bold">Gallery</h3>
+                <p class="text-gray-300 mt-2">Recent events and setups.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Use the same provided image as placeholders. Replace with real event photos. -->
+                <div class="overflow-hidden rounded-xl gallery-item" data-aos="zoom-in">
+                    <img src="https://media.istockphoto.com/id/479977238/photo/table-setting-for-an-event-party-or-wedding-reception.jpg?s=612x612&w=0&k=20&c=yIKLzW7wMydqmuItTTtUGS5cYTmrRGy0rXk81AltdTA="
+                        alt="Event 1" class="w-full h-60 object-cover" />
+                </div>
+                <div class="overflow-hidden rounded-xl gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://media.istockphoto.com/id/479977238/photo/table-setting-for-an-event-party-or-wedding-reception.jpg?s=612x612&w=0&k=20&c=yIKLzW7wMydqmuItTTtUGS5cYTmrRGy0rXk81AltdTA="
+                        alt="Event 2" class="w-full h-60 object-cover" />
+                </div>
+                <div class="overflow-hidden rounded-xl gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://media.istockphoto.com/id/479977238/photo/table-setting-for-an-event-party-or-wedding-reception.jpg?s=612x612&w=0&k=20&c=yIKLzW7wMydqmuItTTtUGS5cYTmrRGy0rXk81AltdTA="
+                        alt="Event 3" class="w-full h-60 object-cover" />
+                </div>
+                <div class="overflow-hidden rounded-xl gallery-item" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://media.istockphoto.com/id/479977238/photo/table-setting-for-an-event-party-or-wedding-reception.jpg?s=612x612&w=0&k=20&c=yIKLzW7wMydqmuItTTtUGS5cYTmrRGy0rXk81AltdTA="
+                        alt="Event 4" class="w-full h-60 object-cover" />
+                </div>
+                <div class="overflow-hidden rounded-xl gallery-item" data-aos="zoom-in" data-aos-delay="600">
+                    <img src="https://media.istockphoto.com/id/479977238/photo/table-setting-for-an-event-party-or-wedding-reception.jpg?s=612x612&w=0&k=20&c=yIKLzW7wMydqmuItTTtUGS5cYTmrRGy0rXk81AltdTA="
+                        alt="Event 5" class="w-full h-60 object-cover" />
+                </div>
+                <div class="overflow-hidden rounded-xl gallery-item" data-aos="zoom-in" data-aos-delay="800">
+                    <img src="https://media.istockphoto.com/id/479977238/photo/table-setting-for-an-event-party-or-wedding-reception.jpg?s=612x612&w=0&k=20&c=yIKLzW7wMydqmuItTTtUGS5cYTmrRGy0rXk81AltdTA="
+                        alt="Event 6" class="w-full h-60 object-cover" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="process" class="py-16 bg-black/95 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-6">
+
+        <h3 class="text-center text-3xl font-bold text-gold mb-12" data-aos="fade-up">
+            How We Work
+        </h3>
+
+        <div class="relative border-l border-gold/40 pl-10 space-y-10">
+
+            <div data-aos="fade-right">
+                <h4 class="text-xl font-semibold">1. Consultation</h4>
+                <p class="text-gray-300 text-sm">We understand your requirements, theme ideas, and budget.</p>
+            </div>
+
+            <div data-aos="fade-right" data-aos-delay="150">
+                <h4 class="text-xl font-semibold">2. Planning & Design</h4>
+                <p class="text-gray-300 text-sm">We create a full event blueprint including decor, catering & flow.</p>
+            </div>
+
+            <div data-aos="fade-right" data-aos-delay="300">
+                <h4 class="text-xl font-semibold">3. Execution</h4>
+                <p class="text-gray-300 text-sm">Our team coordinates vendors, venue, and schedule on event day.</p>
+            </div>
+
+            <div data-aos="fade-right" data-aos-delay="450">
+                <h4 class="text-xl font-semibold">4. Final Delivery</h4>
+                <p class="text-gray-300 text-sm">We ensure everything runs smoothly and perfectly.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-16 md:py-24 bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold">Get in touch</h3>
+                    <p class="text-gray-300 mt-3">Ready to plan your event? Tell us a bit about it and we'll get back to
+                        you.</p>
+
+                    <div class="mt-6 space-y-4 text-sm">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-xl w-7"></i>
+                            <div>
+                                <div class="text-xs text-gray-400">Address</div>
+                                <div>Paravur, Kolam</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-phone text-xl w-7"></i>
+                            <div>
+                                <div class="text-xs text-gray-400">Phone</div>
+                                <div>8138958498, 8921685745</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-envelope text-xl w-7"></i>
+                            <div>
+                                <div class="text-xs text-gray-400">Email</div>
+                                <div>truthlinesevents@gmail.com</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex gap-3">
+                        <a class="px-3 py-2 rounded bg-white/6 hover:bg-white/10" href="#"><i
+                                class="fab fa-instagram"></i></a>
+                        <a class="px-3 py-2 rounded bg-white/6 hover:bg-white/10" href="#"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a class="px-3 py-2 rounded bg-white/6 hover:bg-white/10" href="#"><i
+                                class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <form data-aos="fade-left" class="bg-black/60 p-6 rounded-xl border border-white/6">
+                    <div class="grid gap-4">
+                        <input class="w-full p-3 rounded bg-black/30 border border-white/6" placeholder="Full name"
+                            required />
+                        <input class="w-full p-3 rounded bg-black/30 border border-white/6" placeholder="Email"
+                            type="email" required />
+                        <input class="w-full p-3 rounded bg-black/30 border border-white/6" placeholder="Phone"
+                            required />
+                        <textarea class="w-full p-3 rounded bg-black/30 border border-white/6" rows="4"
+                            placeholder="Tell us about the event..."></textarea>
+                        <div class="flex items-center gap-3">
+                            <button type="button" class="px-4 py-2 rounded bg-white/6 hover:bg-white/10">Send
+                                Inquiry</button>
+                            <button type="button" class="px-4 py-2 rounded border border-white/6">Call Now</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <!-- FOOTER -->
+    <footer class="bg-black text-gray-300 pt-16 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+
+            <!-- BRAND -->
+            <div data-aos="fade-up">
+                <h2 class="text-2xl font-bold tracking-widest text-gold mb-3">TRUTHLINE EVENTS</h2>
+                <p class="text-sm opacity-80 leading-relaxed">
+                    Premium Event Management & Catering Services.
+                    Creating memories with elegance, precision & passion.
+                </p>
+
+                <div class="flex items-center gap-3 mt-5">
+                    <a href="#"
+                        class="w-10 h-10 rounded-full border border-gold flex items-center justify-center hover:bg-gold hover:text-black transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full border border-gold flex items-center justify-center hover:bg-gold hover:text-black transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full border border-gold flex items-center justify-center hover:bg-gold hover:text-black transition">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div data-aos="fade-up" data-aos-delay="100">
+                <h3 class="text-lg font-semibold text-gold mb-4">Quick Links</h3>
+                <ul class="space-y-3">
+                    <li><a href="#home" class="hover:text-gold transition">Home</a></li>
+                    <li><a href="#about" class="hover:text-gold transition">About Us</a></li>
+                    <li><a href="#services" class="hover:text-gold transition">Services</a></li>
+                    <li><a href="#gallery" class="hover:text-gold transition">Gallery</a></li>
+                    <li><a href="#contact" class="hover:text-gold transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- SERVICES -->
+            <div data-aos="fade-up" data-aos-delay="200">
+                <h3 class="text-lg font-semibold text-gold mb-4">Our Services</h3>
+                <ul class="space-y-3">
+                    <li>Wedding Events</li>
+                    <li>Corporate Events</li>
+                    <li>Birthday Parties</li>
+                    <li>Stage Decoration</li>
+                    <li>Catering Services</li>
+                </ul>
+            </div>
+
+            <!-- CONTACT -->
+            <div data-aos="fade-up" data-aos-delay="300">
+                <h3 class="text-lg font-semibold text-gold mb-4">Contact Us</h3>
+                <p class="flex items-center gap-3 mb-3">
+                    <i class="fas fa-map-marker-alt text-gold"></i>
+                    Kochi • Kerala • India
+                </p>
+
+                <p class="flex items-center gap-3 mb-3">
+                    <i class="fas fa-phone text-gold"></i>
+                    <a href="tel:+919988877766" class="hover:text-gold transition">+91 99888 77766</a>
+                </p>
+
+                <p class="flex items-center gap-3">
+                    <i class="fas fa-envelope text-gold"></i>
+                    <a href="mailto:info@truthlineevents.com" class="hover:text-gold transition">
+                        info@truthlineevents.com
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom strip -->
+        <div class="text-center mt-14 pt-6 border-t border-white/10 text-sm opacity-70">
+            © <span id="year"></span> Truthline Events. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Footer Year Script -->
+    <script>
+        document.getElementById("year").innerText = new Date().getFullYear();
+    </script>
+
+
+    <!-- Scripts -->
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+
+        // Set year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+
+
+        // Smooth scroll for all anchors
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const href = a.getAttribute('href');
+                if (href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // Navbar shrink on scroll
+        const nav = document.getElementById("navbar");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 50) {
+                nav.classList.add("py-2", "bg-black/60", "shadow-xl");
+                nav.classList.remove("py-5");
+            } else {
+                nav.classList.remove("py-2", "bg-black/60", "shadow-xl");
+                nav.classList.add("py-5");
+            }
+        });
+
+        // Mobile Menu
+        const menuBtn = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        let menuOpen = false;
+
+        menuBtn.addEventListener("click", () => {
+            menuOpen = !menuOpen;
+
+            if (menuOpen) {
+                mobileMenu.classList.remove("-translate-y-5", "opacity-0", "pointer-events-none");
+                mobileMenu.classList.add("translate-y-0", "opacity-100");
+            } else {
+                mobileMenu.classList.add("-translate-y-5", "opacity-0", "pointer-events-none");
+                mobileMenu.classList.remove("translate-y-0", "opacity-100");
+            }
+        });
+    </script>
+
+</body>
+
+</html>
